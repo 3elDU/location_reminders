@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:location_reminders/models/location.dart';
 import 'package:location_reminders/models/pending_reminder.dart';
 import 'package:location_reminders/pages/location_picker.dart';

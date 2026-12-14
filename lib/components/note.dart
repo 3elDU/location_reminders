@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:location_reminders/database.dart';
 
 class NoteCard extends StatelessWidget {
