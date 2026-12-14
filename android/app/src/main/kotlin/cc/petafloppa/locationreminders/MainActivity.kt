@@ -1,4 +1,4 @@
-package cc.petafloppa.location_reminders
+package cc.petafloppa.locationreminders
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -25,7 +25,7 @@ class WorldMap extends StatelessWidget {
     final darkMode = Theme.of(context).colorScheme.brightness == .dark;
     final tileLayer = TileLayer(
       urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-      userAgentPackageName: 'cc.petafloppa.location_reminders',
+      userAgentPackageName: 'cc.petafloppa.locationreminders',
       tileDisplay: TileDisplay.instantaneous(),
     );
 

@@ -1,0 +1,6 @@
+Knopyt sends you a reminder when you approach a chosen location or area.
+
+Features:
+• Interactive Map & Search — Choose any spot on the map or search for places by name or address.
+• Trigger Radius — Choose how close you need to get to receive a reminder.
+• Notes & Details — Add a title and detailed note to each reminder, and view the pinned area on a map.

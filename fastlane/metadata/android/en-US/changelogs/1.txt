@@ -1,0 +1,3 @@
+Initial release of Knopyt.
+- Create location-based reminders on an interactive map or by searching places.
+- Get notified automatically when you approach a reminder's area.

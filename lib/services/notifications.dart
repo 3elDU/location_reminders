@@ -24,7 +24,9 @@ class NotificationsService {
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'geofence_triggers',
-          'Geofence Triggers',
+          'Reminders',
+          importance: Importance.high,
+          priority: Priority.high,
           styleInformation: BigTextStyleInformation(body, contentTitle: title),
         ),
       ),

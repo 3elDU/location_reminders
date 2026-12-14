@@ -9,29 +9,33 @@ import 'package:native_geofence/native_geofence.dart';
 Future<void> geofenceTriggered(GeofenceCallbackParams params) async {
   debugPrint('Geofence triggered with params: $params');
 
-  final reminders = DatabaseService(database: AppDatabase());
-  final notifications = NotificationsService();
+  try {
+    final reminders = DatabaseService(database: AppDatabase());
+    final notifications = NotificationsService();
 
-  // TODO: figure out when android can send multiple items there
-  final geofence = params.geofences.first;
+    // TODO: figure out when android can send multiple items there
+    final geofence = params.geofences.first;
 
-  final reminder = await reminders.findReminder(geofence.id);
-  if (reminder == null) {
-    debugPrint('Reminder not found in database: ${geofence.id}');
-    return;
-  }
+    final reminder = await reminders.findReminder(geofence.id);
+    if (reminder == null) {
+      debugPrint('Reminder not found in database: ${geofence.id}');
+      return;
+    }
 
-  if (reminder.state != .active) return;
+    if (reminder.state != .active) return;
 
-  await notifications.init();
-  notifications.showNotification(
-    reminder.title,
-    reminder.note,
-    NotificationPageDeeplink(geofence.id).toString(),
-  );
+    await notifications.init();
+    await notifications.showNotification(
+      reminder.title,
+      reminder.note,
+      NotificationPageDeeplink(geofence.id).toString(),
+    );
 
-  if (reminder.onetime) {
-    // TODO: sync with list state, when app is open
-    await reminders.complete(reminder);
+    if (reminder.onetime) {
+      // TODO: sync with list state, when app is open
+      await reminders.complete(reminder);
+    }
+  } catch (e, st) {
+    debugPrint('Error in geofenceTriggered: $e\n$st');
   }
 }
